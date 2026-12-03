@@ -109,21 +109,31 @@ sudo apt install ./alreadyon.deb
 sudo dnf install ./alreadyon.rpm
 # OR RPM (Zypper)
 sudo zypper install ./alreadyon.rpm</code></pre>
-            <p>
-              The installation package creates the <code>alreadyon</code> user
-              and group if needed; creates the
-              <code>/var/lib/alreadyon</code> and
-              <code>/etc/alreadyon</code> folders; opens TCP 19900 and 19902
-              when a supported firewalld or ufw firewall is available; and
-              creates and starts the <code>alreadyon</code> service. Configure
-              other firewalls manually. The AlreadyOn server has been validated
-              on Ubuntu 26.04 LTS and Fedora 45; other distributions may need
-              additional setup/dependencies.
-            </p>
+            <p>Installation and setup:</p>
+            <ul class="compact-list">
+              <li>
+                Creates the <code>alreadyon</code> user and group if needed.
+              </li>
+              <li>
+                Creates the <code>/var/lib/alreadyon</code> and
+                <code>/etc/alreadyon</code> folders.
+              </li>
+              <li>
+                Opens TCP 19900 and 19902 when a supported firewalld or ufw
+                firewall is available.
+              </li>
+              <li>Creates and starts the <code>alreadyon</code> service.</li>
+              <li>Configure other firewalls manually.</li>
+              <li>
+                The AlreadyOn server has been validated on Ubuntu 26.04 LTS and
+                Fedora 45; other distributions may need additional
+                setup/dependencies.
+              </li>
+            </ul>
           </section>
           <section id="connect">
-            <h2>3. Set up AlreadyOn</h2>
-            <ul>
+            <h2>3. Setup Alreadyon</h2>
+            <ol class="compact-list">
               <li>
                 Visit <code>https://YOUR-SERVER-IP:19900</code> on your trusted
                 network and create the initial server owner user account. The
@@ -157,7 +167,7 @@ sudo zypper install ./alreadyon.rpm</code></pre>
                 <a href="how-to-server.html">Server Settings</a>
               </li>
               <li>Enjoy the show!</li>
-            </ul>
+            </ol>
           </section>
           <section id="operate">
             <h2>4. Check, stop or update</h2>

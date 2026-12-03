@@ -5,6 +5,14 @@ const http = require('node:http');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../../_site');
+async function assertCompactList(page, selector, count) {
+  const items = page.locator(selector);
+  assert.equal(await items.count(), count);
+  const gaps = await items.evaluateAll(elements => elements.slice(1).map((element, index) =>
+    element.getBoundingClientRect().top - elements[index].getBoundingClientRect().bottom
+  ));
+  assert.ok(gaps.every(gap => Math.abs(gap) < 1), `${selector} contains extra spacing: ${gaps}`);
+}
 const server = http.createServer((request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   const file = path.resolve(root, pathname === '/' ? 'index.html' : pathname.slice(1));
@@ -61,6 +69,10 @@ const server = http.createServer((request, response) => {
     await page.waitForURL('**/how-to-apps.html#updates');
     await page.goto(base + '/technical.html#tls');
     await page.waitForURL('**/how-to-server.html#tls');
+    await page.goto(base + '/setup-server.html');
+    assert.equal(await page.locator('#connect h2').textContent(), '3. Setup Alreadyon');
+    await assertCompactList(page, '#install ul > li', 6);
+    await assertCompactList(page, '#connect ol > li', 8);
     assert.equal((await page.request.get(base + '/setup.html')).status(), 404);
     assert.equal((await page.request.get(base + '/how-to.html')).status(), 404);
     assert.deepEqual(errors, []);
@@ -77,6 +89,9 @@ const server = http.createServer((request, response) => {
       await menu.getByRole('link', { name: 'Install Apps' }).tap();
       await tab.waitForURL('**/how-to-apps.html');
       assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+      await tab.goto(base + '/setup-server.html');
+      await assertCompactList(tab, '#install ul > li', 6);
+      await assertCompactList(tab, '#connect ol > li', 8);
       await mobile.close();
     }
     console.log('PASS: desktop hover, keyboard and ARIA; mobile touch/layout; redirects; screenshots; deleted indexes.');

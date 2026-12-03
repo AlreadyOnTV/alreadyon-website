@@ -550,6 +550,9 @@ footer .fine {
   margin-bottom: 16px;
   padding-left: 8px;
 }
+.guide-body .compact-list > li {
+  margin-bottom: 0;
+}
 .note {
   border-left: 3px solid var(--blue);
   padding: 22px 25px;
