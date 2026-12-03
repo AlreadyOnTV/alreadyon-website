@@ -110,24 +110,27 @@ sudo dnf install ./alreadyon.rpm
 # OR RPM (Zypper)
 sudo zypper install ./alreadyon.rpm</code></pre>
             <p>
-              The package creates and starts the <code>alreadyon</code> service.
-              It opens TCP 19900 and 19902 when a supported firewalld or ufw
-              firewall is present; configure other firewalls yourself. Native
-              packages are validated on Ubuntu 26.04 LTS and Fedora 45; other
-              distributions need equivalent systemd and dependencies.
+              The installation package creates a new alreadyon user and group;
+              creates the /var/lib/alreadyon and /etc/alreadyon folders;
+              opens TCP 19900 and 19902 ports when a supported firewall is present;
+              creates and starts the <code>alreadyon</code> service;
+              The AlreadyOn server has been validated on Ubuntu 26.04 LTS and Fedora 45; other
+              distributions may need additional setup/dependencies.
             </p>
           </section>
           <section id="connect">
-            <h2>3. Open AlreadyOn</h2>
-            <p>
-              Visit <code>https://YOUR-SERVER-IP:19900</code> on your trusted
-              network and create your owner account. The server creates its own
-              certificate authority; see
-              <a href="how-to-server.html#tls">TLS Certificates</a> for
-              verifying and trusting it. Add host media paths in
-              <a href="how-to-library.html">Library Paths</a> and give the
-              <code>alreadyon</code> account read access.
-            </p>
+            <h2>3. Setup AlreadyOn</h2>
+            <ul>
+              <li>Visit <code>https://YOUR-SERVER-IP:19900</code> on your trusted
+              network and create the initial server owner user account.</li>
+              <li>Click on your profile icon in the upper right and click on Server.</li>
+              <li>Create more <a href="how-to-users.html#tls">Home Users</a></li>
+              <li>Set the <a href="how-to-library.yml">Folder Paths</a> to your media library</li>
+              <li>Enable <a href="how-to-server.html#hardware">Hardware Transcoding</a> if your device supports it</li>
+              <li>Setup your <a href="how-to-server.html#tmdb">TMDB API Key</a></li>
+              <li>Configure any other advanced <a href="how-to-server.html">Server Settings</a></li>
+              <li>Enjoy the show!</li>
+            </ul>
           </section>
           <section id="operate">
             <h2>4. Check, stop or update</h2>
