@@ -110,25 +110,52 @@ sudo dnf install ./alreadyon.rpm
 # OR RPM (Zypper)
 sudo zypper install ./alreadyon.rpm</code></pre>
             <p>
-              The installation package creates a new alreadyon user and group;
-              creates the /var/lib/alreadyon and /etc/alreadyon folders;
-              opens TCP 19900 and 19902 ports when a supported firewall is present;
-              creates and starts the <code>alreadyon</code> service;
-              The AlreadyOn server has been validated on Ubuntu 26.04 LTS and Fedora 45; other
-              distributions may need additional setup/dependencies.
+              The installation package creates the <code>alreadyon</code> user
+              and group if needed; creates the
+              <code>/var/lib/alreadyon</code> and
+              <code>/etc/alreadyon</code> folders; opens TCP 19900 and 19902
+              when a supported firewalld or ufw firewall is available; and
+              creates and starts the <code>alreadyon</code> service. Configure
+              other firewalls manually. The AlreadyOn server has been validated
+              on Ubuntu 26.04 LTS and Fedora 45; other distributions may need
+              additional setup/dependencies.
             </p>
           </section>
           <section id="connect">
-            <h2>3. Setup AlreadyOn</h2>
+            <h2>3. Set up AlreadyOn</h2>
             <ul>
-              <li>Visit <code>https://YOUR-SERVER-IP:19900</code> on your trusted
-              network and create the initial server owner user account.</li>
-              <li>Click on your profile icon in the upper right and click on Server.</li>
-              <li>Create more <a href="how-to-users.html#tls">Home Users</a></li>
-              <li>Set the <a href="how-to-library.yml">Folder Paths</a> to your media library</li>
-              <li>Enable <a href="how-to-server.html#hardware">Hardware Transcoding</a> if your device supports it</li>
-              <li>Setup your <a href="how-to-server.html#tmdb">TMDB API Key</a></li>
-              <li>Configure any other advanced <a href="how-to-server.html">Server Settings</a></li>
+              <li>
+                Visit <code>https://YOUR-SERVER-IP:19900</code> on your trusted
+                network and create the initial server owner user account. The
+                server creates its own certificate authority; see
+                <a href="how-to-server.html#tls">TLS Certificates</a> for
+                verifying and trusting it.
+              </li>
+              <li>
+                Click on your profile icon in the upper right and click on
+                Server.
+              </li>
+              <li>
+                Create more <a href="how-to-users.html#accounts">Home Users</a>
+              </li>
+              <li>
+                Set the <a href="how-to-library.html#paths">Folder Paths</a> to
+                your media library and give the <code>alreadyon</code> account
+                read access.
+              </li>
+              <li>
+                Enable
+                <a href="how-to-server.html#hardware">Hardware Transcoding</a>
+                if your device supports it
+              </li>
+              <li>
+                Optionally set up your
+                <a href="how-to-server.html#tmdb">TMDB API Key</a>
+              </li>
+              <li>
+                Configure any other advanced
+                <a href="how-to-server.html">Server Settings</a>
+              </li>
               <li>Enjoy the show!</li>
             </ul>
           </section>
