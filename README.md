@@ -1,5 +1,18 @@
 # AlreadyOn product website
 
-The product site is https://alreadyontv.com/.
+The public site at https://alreadyontv.com/ is maintained in this repository.
+Application source and releases remain in [AlreadyOnTV/AlreadyOn](https://github.com/AlreadyOnTV/AlreadyOn).
 
-Source and guides remain in [AlreadyOnTV/AlreadyOn](https://github.com/AlreadyOnTV/AlreadyOn/tree/2026-10-18/website). Dispatch this repository’s Pages workflow with the tested source commit to publish. Application promotion is independent.
+## Editing and validation
+
+Edit pages and assets in `website/`. Run `npm ci` and
+`npx playwright install --with-deps --only-shell chromium` to install the site
+test tools. Run `npm run format` to format HTML, CSS and JavaScript, and `npm test`
+to build the site and check navigation, links and screenshots in Chromium.
+`npm run build` alone validates local links and writes `_site/`; serve that
+directory with a local static server to preview it.
+
+Pushes to `main` build, validate and publish to GitHub Pages. Pull requests run
+the same site checks without publishing. Publication is independent of
+application releases and deployments. Update screenshots using disposable
+synthetic fixtures; see [their provenance](website/assets/screenshots/README.md).

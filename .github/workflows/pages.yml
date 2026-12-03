@@ -1,30 +1,38 @@
-# Build the public product-site source without promoting application release branches.
-name: Publish AlreadyOn product website
+name: Publish AlreadyOn website
 on:
-  workflow_dispatch:
-    inputs:
-      source_ref:
-        description: Tested AlreadyOn source commit or branch
-        required: true
-        default: '26.10.18'
-        type: string
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
 permissions:
   contents: read
+
+concurrency:
+  group: website-pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'deploy' }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: AlreadyOnTV/AlreadyOn
-          ref: ${{ inputs.source_ref }}
           persist-credentials: false
-      - name: Build and validate product website
-        run: python3 scripts/build-website.py
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run format:check
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-26.04
     permissions:
@@ -34,5 +42,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

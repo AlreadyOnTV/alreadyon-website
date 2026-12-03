@@ -1,0 +1,14 @@
+{
+  "name": "alreadyon-website",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build-website.py",
+    "test": "npm run build && node tests/e2e/website.cjs",
+    "format": "prettier --write 'website/**/*.{html,css,js}'",
+    "format:check": "prettier --check 'website/**/*.{html,css,js}'"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "prettier": "3.10.2"
+  }
+}
