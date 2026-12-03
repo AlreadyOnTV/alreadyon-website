@@ -69,14 +69,15 @@
       <div class="guide-layout">
         <aside>
           <nav aria-label="On this page">
-            <a href="#download">Download</a><a href="#install">Install</a
-            ><a href="#connect">Open AlreadyOn</a
-            ><a href="#operate">Operate and update</a>
+            <a href="#download">Download</a>
+            <a href="#install">Install</a>
+            <a href="#setup">Setup</a>
+            <a href="#operate">Operate</a>
           </nav>
         </aside>
         <div class="guide-body">
           <section id="download">
-            <h2>1. Choose and download a package</h2>
+            <h2>1. Download AlreadyOn</h2>
             <p>
               Open
               <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
@@ -98,7 +99,7 @@ curl -fL 'PASTE-DOWNLOAD-LINK' -o alreadyon.deb
 curl -fL 'PASTE-DOWNLOAD-LINK' -o alreadyon.rpm</code></pre>
           </section>
           <section id="install">
-            <h2>2. Install</h2>
+            <h2>2. Install AlreadyOn</h2>
             <p>
               Use your distribution's compatible package manager to install the
               local file and resolve dependencies:
@@ -109,11 +110,9 @@ sudo apt install ./alreadyon.deb
 sudo dnf install ./alreadyon.rpm
 # OR RPM (Zypper)
 sudo zypper install ./alreadyon.rpm</code></pre>
-            <p>Installation and setup:</p>
+            <p>Notes:</p>
             <ul class="compact-list">
-              <li>
-                Creates the <code>alreadyon</code> user and group if needed.
-              </li>
+              <li>Creates the <code>alreadyon</code> user and group.</li>
               <li>
                 Creates the <code>/var/lib/alreadyon</code> and
                 <code>/etc/alreadyon</code> folders.
@@ -123,7 +122,6 @@ sudo zypper install ./alreadyon.rpm</code></pre>
                 firewall is available.
               </li>
               <li>Creates and starts the <code>alreadyon</code> service.</li>
-              <li>Configure other firewalls manually.</li>
               <li>
                 The AlreadyOn server has been validated on Ubuntu 26.04 LTS and
                 Fedora 45; other distributions may need additional
@@ -131,7 +129,7 @@ sudo zypper install ./alreadyon.rpm</code></pre>
               </li>
             </ul>
           </section>
-          <section id="connect">
+          <section id="setup">
             <h2>3. Setup Alreadyon</h2>
             <ol class="compact-list">
               <li>
@@ -170,7 +168,7 @@ sudo zypper install ./alreadyon.rpm</code></pre>
             </ol>
           </section>
           <section id="operate">
-            <h2>4. Check, stop or update</h2>
+            <h2>4. Operate AlreadyOn</h2>
             <pre><code>systemctl status alreadyon
 journalctl -u alreadyon -n 100 --no-pager
 sudo systemctl stop alreadyon
@@ -199,22 +197,21 @@ sudo systemctl restart alreadyon</code></pre>
     </main>
     <footer>
       <div>
-        <a class="brand" href="./"
+        <span class="brand"
           ><img src="assets/branding/header-doc.svg" alt="AlreadyOn"
-        /></a>
+        /></span>
         <p>Your library, tuned to you.</p>
       </div>
       <div>
-        <a href="setup-docker.html">Docker Install</a
-        ><a href="how-to-guide.html">Navigating the Guide View</a
-        ><a href="help.html">Get help</a
-        ><a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-          >Releases &amp; downloads ↗</a
-        ><a href="https://github.com/AlreadyOnTV/AlreadyOn"
-          >Source on GitHub ↗</a
+        <a href="https://github.com/AlreadyOnTV/AlreadyOn/issues/new/choose"
+          >Report an Issue</a
         >
+        <a href="https://github.com/AlreadyOnTV/AlreadyOn">Source on GitHub</a>
+        <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
+          >Releases &amp; Downloads</a
+        >
+        <a href="help.html">Ask for Help</a>
       </div>
-      <p class="fine">Open source · GPL-3.0 · Bring your own media.</p>
     </footer>
     <dialog id="lightbox" aria-label="Interface screenshot">
       <button class="close" aria-label="Close screenshot">Close ×</button

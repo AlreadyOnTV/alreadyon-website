@@ -70,9 +70,9 @@ const server = http.createServer((request, response) => {
     await page.goto(base + '/technical.html#tls');
     await page.waitForURL('**/how-to-server.html#tls');
     await page.goto(base + '/setup-server.html');
-    assert.equal(await page.locator('#connect h2').textContent(), '3. Setup Alreadyon');
-    await assertCompactList(page, '#install ul > li', 6);
-    await assertCompactList(page, '#connect ol > li', 8);
+    assert.equal(await page.locator('#setup h2').textContent(), '3. Setup Alreadyon');
+    await assertCompactList(page, '#install ul > li', 5);
+    await assertCompactList(page, '#setup ol > li', 8);
     assert.equal((await page.request.get(base + '/setup.html')).status(), 404);
     assert.equal((await page.request.get(base + '/how-to.html')).status(), 404);
     assert.deepEqual(errors, []);
@@ -90,9 +90,24 @@ const server = http.createServer((request, response) => {
       await tab.waitForURL('**/how-to-apps.html');
       assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
       await tab.goto(base + '/setup-server.html');
-      await assertCompactList(tab, '#install ul > li', 6);
-      await assertCompactList(tab, '#connect ol > li', 8);
+      await assertCompactList(tab, '#install ul > li', 5);
+      await assertCompactList(tab, '#setup ol > li', 8);
       await mobile.close();
+    }
+    const footerLinks = [
+      ['Report an Issue', 'https://github.com/AlreadyOnTV/AlreadyOn/issues/new/choose'],
+      ['Source on GitHub', 'https://github.com/AlreadyOnTV/AlreadyOn'],
+      ['Releases & Downloads', 'https://github.com/AlreadyOnTV/AlreadyOn/releases'],
+      ['Ask for Help', 'help.html'],
+    ];
+    const contentPages = fs.readdirSync(root).filter(name =>
+      name.endsWith('.html') && !['guides.html', 'technical.html'].includes(name));
+    for (const name of contentPages) {
+      await page.goto(`${base}/${name}`);
+      const links = await page.locator('footer a').evaluateAll(elements =>
+        elements.map(element => [element.textContent.trim(), element.getAttribute('href')]));
+      assert.deepEqual(links, footerLinks, `Footer links on ${name}`);
+      assert.doesNotMatch(await page.locator('footer').textContent(), /Open source · GPL-3\.0 · Bring your own media\./);
     }
     console.log('PASS: desktop hover, keyboard and ARIA; mobile touch/layout; redirects; screenshots; deleted indexes.');
   } finally {
