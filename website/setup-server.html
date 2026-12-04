@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Install AlreadyOn as a Linux service using a DEB or RPM package."
+      content="Install the AlreadyOn server on Windows or Linux, with separate setup guides."
     />
     <meta name="theme-color" content="#10151d" />
     <title>Server Install · AlreadyOn</title>
@@ -63,135 +63,284 @@
         <p class="eyebrow">SETUP GUIDES</p>
         <h1>Server Install</h1>
         <p class="lead">
-          Install AlreadyOn as a Linux service using a DEB or RPM package.
+          Choose your server's operating system. Manage either installation from
+          a browser on your computer, tablet or phone.
         </p>
       </section>
-      <div class="guide-layout">
-        <aside>
-          <nav aria-label="On this page">
-            <a href="#download">Download</a>
-            <a href="#install">Install</a>
-            <a href="#setup">Setup</a>
-            <a href="#operate">Operate</a>
-          </nav>
-        </aside>
-        <div class="guide-body">
-          <section id="download">
-            <h2>1. Download AlreadyOn</h2>
-            <p>
-              Open
-              <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-                >GitHub Releases</a
-              >. Choose a Stable release for normal use. Nightly releases
-              contain newer changes for testers and may have rough edges. Expand
-              <strong>Assets</strong>, choose the <code>.deb</code> or
-              <code>.rpm</code> matching your server package manager, and copy
-              its download link.
-            </p>
-            <p>
-              In your server terminal, replace
-              <code>PASTE-DOWNLOAD-LINK</code> with the copied URL. Pick only
-              the command for your package:
-            </p>
-            <pre><code># DEB-based distributions
+      <div class="tabs" role="tablist" aria-label="Server operating system">
+        <button
+          id="windows-tab"
+          role="tab"
+          type="button"
+          aria-selected="true"
+          aria-controls="windows"
+          data-history="true"
+        >
+          Windows
+        </button>
+        <button
+          id="linux-tab"
+          role="tab"
+          type="button"
+          aria-selected="false"
+          aria-controls="linux"
+          tabindex="-1"
+          data-history="true"
+        >
+          Linux
+        </button>
+      </div>
+      <div id="windows" role="tabpanel" aria-labelledby="windows-tab">
+        <div class="guide-layout">
+          <aside>
+            <nav aria-label="On this page">
+              <a href="#windows-download">Download</a>
+              <a href="#windows-install">Install</a>
+              <a href="#windows-setup">Setup</a>
+              <a href="#windows-operate">Operate</a>
+            </nav>
+          </aside>
+          <div class="guide-body">
+            <section id="windows-download">
+              <h2>1. Download AlreadyOn for Windows</h2>
+              <div class="note">
+                <strong>Windows release preparation is in progress.</strong>
+                No public Windows installer is available yet. These instructions
+                describe the upcoming installer; use Linux or Docker for a
+                currently published server.
+              </div>
+              <p>
+                Once released, open
+                <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
+                  >GitHub Releases</a
+                >
+                and choose the
+                <code>AlreadyOn-&lt;version&gt;-windows-x64.exe</code>
+                asset. Use Stable for normal use or Nightly for testing. Windows
+                11 x64 is the locally tested target; Windows Server validation
+                is still pending.
+              </p>
+            </section>
+            <section id="windows-install">
+              <h2>2. Install AlreadyOn</h2>
+              <ol class="compact-list">
+                <li>Run the installer and approve the administrator prompt.</li>
+                <li>
+                  Choose an installation folder; the default is
+                  <code>C:\Program Files\AlreadyOn</code>.
+                </li>
+                <li>
+                  The installer starts the automatic
+                  <code>AlreadyOn</code> Windows service.
+                </li>
+              </ol>
+              <p>
+                The installer bundles the server, web interface and FFmpeg. You
+                do not need Go, Node.js, Python, Docker, WSL or a separate
+                database. Published Windows installers must be
+                Authenticode-signed; check Properties &gt; Digital Signatures
+                before running.
+              </p>
+              <p>
+                It opens TCP 19900 and 19902 in Windows Firewall on all network
+                profiles. Keep access restricted to trusted networks and review
+                these rules before exposing the server. No router port
+                forwarding is needed for use on your local network.
+              </p>
+            </section>
+            <section id="windows-setup">
+              <h2>3. Set up AlreadyOn</h2>
+              <ol class="compact-list">
+                <li>
+                  Open <code>https://localhost:19900</code> on the server, or
+                  <code>https://YOUR-SERVER-IP:19900</code> from another
+                  computer, including Linux Chrome.
+                </li>
+                <li>
+                  Verify the server's self-issued certificate using the
+                  <a href="how-to-server.html#tls">TLS guide</a>, then create
+                  the owner account.
+                </li>
+                <li>
+                  Set your
+                  <a href="how-to-library.html#paths">media folders</a>. The
+                  defaults are under
+                  <code>C:\Users\Public\Videos\AlreadyOn</code>.
+                </li>
+                <li>
+                  Create <a href="how-to-users.html#accounts">home users</a> and
+                  review your <a href="how-to-server.html">server settings</a>.
+                </li>
+              </ol>
+              <p>
+                The service uses <code>NT SERVICE\AlreadyOn</code>, not your
+                desktop login. To grant read-only access to another media
+                folder, run this in an administrator PowerShell window:
+              </p>
+              <pre><code>icacls 'D:\Media' /grant 'NT SERVICE\AlreadyOn:(OI)(CI)RX'</code></pre>
+              <p>
+                Mapped drives from your desktop session may not be visible to
+                the service. UNC shares need appropriate service-account access.
+                Windows transcoding currently uses the CPU, not hardware
+                encoders.
+              </p>
+            </section>
+            <section id="windows-operate">
+              <h2>4. Operate AlreadyOn</h2>
+              <p>Use Windows Services or an administrator PowerShell window:</p>
+              <pre><code>Get-Service AlreadyOn
+Restart-Service AlreadyOn
+Get-Content "$env:ProgramData\AlreadyOn\logs\alreadyon.log" -Tail 100</code></pre>
+              <p>
+                Before upgrading, stop the service and back up
+                <code>C:\ProgramData\AlreadyOn</code>, which contains your
+                database, settings and TLS identity. Run the newer installer to
+                upgrade. Uninstall using Settings &gt; Apps; data is retained
+                unless you explicitly choose to delete it. Your media folders
+                are retained.
+              </p>
+              <p>
+                See the
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/WINDOWS.md"
+                  >Windows server guide</a
+                >
+                for administrative commands and troubleshooting.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="linux" role="tabpanel" aria-labelledby="linux-tab" hidden>
+        <div class="guide-layout">
+          <aside>
+            <nav aria-label="On this page">
+              <a href="#download">Download</a>
+              <a href="#install">Install</a>
+              <a href="#setup">Setup</a>
+              <a href="#operate">Operate</a>
+            </nav>
+          </aside>
+          <div class="guide-body">
+            <section id="download">
+              <h2>1. Download AlreadyOn</h2>
+              <p>
+                Open
+                <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
+                  >GitHub Releases</a
+                >. Choose a Stable release for normal use. Nightly releases
+                contain newer changes for testers and may have rough edges.
+                Expand <strong>Assets</strong>, choose the <code>.deb</code> or
+                <code>.rpm</code> matching your server package manager, and copy
+                its download link.
+              </p>
+              <p>
+                In your server terminal, replace
+                <code>PASTE-DOWNLOAD-LINK</code> with the copied URL. Pick only
+                the command for your package:
+              </p>
+              <pre><code># DEB-based distributions
 curl -fL 'PASTE-DOWNLOAD-LINK' -o alreadyon.deb
 # RPM-based distributions
 curl -fL 'PASTE-DOWNLOAD-LINK' -o alreadyon.rpm</code></pre>
-          </section>
-          <section id="install">
-            <h2>2. Install AlreadyOn</h2>
-            <p>
-              Use your distribution's compatible package manager to install the
-              local file and resolve dependencies:
-            </p>
-            <pre><code># DEB (APT)
+            </section>
+            <section id="install">
+              <h2>2. Install AlreadyOn</h2>
+              <p>
+                Use your distribution's compatible package manager to install
+                the local file and resolve dependencies:
+              </p>
+              <pre><code># DEB (APT)
 sudo apt install ./alreadyon.deb
 # RPM (DNF)
 sudo dnf install ./alreadyon.rpm
 # OR RPM (Zypper)
 sudo zypper install ./alreadyon.rpm</code></pre>
-            <p>Notes:</p>
-            <ul class="compact-list">
-              <li>Creates the <code>alreadyon</code> user and group.</li>
-              <li>
-                Creates the <code>/var/lib/alreadyon</code> and
-                <code>/etc/alreadyon</code> folders.
-              </li>
-              <li>
-                Opens TCP 19900 and 19902 when a supported firewalld or ufw
-                firewall is available.
-              </li>
-              <li>Creates and starts the <code>alreadyon</code> service.</li>
-              <li>
-                The AlreadyOn server has been validated on Ubuntu 26.04 LTS and
-                Fedora 45; other distributions may need additional
-                setup/dependencies.
-              </li>
-            </ul>
-          </section>
-          <section id="setup">
-            <h2>3. Setup Alreadyon</h2>
-            <ol class="compact-list">
-              <li>
-                Visit <code>https://YOUR-SERVER-IP:19900</code> on your trusted
-                network and create the initial server owner user account. The
-                server creates its own certificate authority; see
-                <a href="how-to-server.html#tls">TLS Certificates</a> for
-                verifying and trusting it.
-              </li>
-              <li>
-                Click on your profile icon in the upper right and click on
-                Server.
-              </li>
-              <li>
-                Create more <a href="how-to-users.html#accounts">Home Users</a>
-              </li>
-              <li>
-                Set the <a href="how-to-library.html#paths">Folder Paths</a> to
-                your media library and give the <code>alreadyon</code> account
-                read access.
-              </li>
-              <li>
-                Enable
-                <a href="how-to-server.html#hardware">Hardware Transcoding</a>
-                if your device supports it
-              </li>
-              <li>
-                Optionally set up your
-                <a href="how-to-server.html#tmdb">TMDB API Key</a>
-              </li>
-              <li>
-                Configure any other advanced
-                <a href="how-to-server.html">Server Settings</a>
-              </li>
-              <li>Enjoy the show!</li>
-            </ol>
-          </section>
-          <section id="operate">
-            <h2>4. Operate AlreadyOn</h2>
-            <pre><code>systemctl status alreadyon
+              <p>Notes:</p>
+              <ul class="compact-list">
+                <li>Creates the <code>alreadyon</code> user and group.</li>
+                <li>
+                  Creates the <code>/var/lib/alreadyon</code> and
+                  <code>/etc/alreadyon</code> folders.
+                </li>
+                <li>
+                  Opens TCP 19900 and 19902 when a supported firewalld or ufw
+                  firewall is available.
+                </li>
+                <li>Creates and starts the <code>alreadyon</code> service.</li>
+                <li>
+                  The AlreadyOn server has been validated on Ubuntu 26.04 LTS
+                  and Fedora 45; other distributions may need additional
+                  setup/dependencies.
+                </li>
+              </ul>
+            </section>
+            <section id="setup">
+              <h2>3. Setup Alreadyon</h2>
+              <ol class="compact-list">
+                <li>
+                  Visit <code>https://YOUR-SERVER-IP:19900</code> on your
+                  trusted network and create the initial server owner user
+                  account. The server creates its own certificate authority; see
+                  <a href="how-to-server.html#tls">TLS Certificates</a> for
+                  verifying and trusting it.
+                </li>
+                <li>
+                  Click on your profile icon in the upper right and click on
+                  Server.
+                </li>
+                <li>
+                  Create more
+                  <a href="how-to-users.html#accounts">Home Users</a>
+                </li>
+                <li>
+                  Set the
+                  <a href="how-to-library.html#paths">Folder Paths</a> to your
+                  media library and give the <code>alreadyon</code> account read
+                  access.
+                </li>
+                <li>
+                  Enable
+                  <a href="how-to-server.html#hardware">Hardware Transcoding</a>
+                  if your device supports it
+                </li>
+                <li>
+                  Optionally set up your
+                  <a href="how-to-server.html#tmdb">TMDB API Key</a>
+                </li>
+                <li>
+                  Configure any other advanced
+                  <a href="how-to-server.html">Server Settings</a>
+                </li>
+                <li>Enjoy the show!</li>
+              </ol>
+            </section>
+            <section id="operate">
+              <h2>4. Operate AlreadyOn</h2>
+              <pre><code>systemctl status alreadyon
 journalctl -u alreadyon -n 100 --no-pager
 sudo systemctl stop alreadyon
 sudo systemctl start alreadyon
 sudo systemctl restart alreadyon</code></pre>
-            <p>
-              To upgrade, read the release notes, back up your data, download
-              the newer matching package, and install it again with the same
-              package-manager command. Upgrades preserve your settings and
-              database.
-            </p>
-            <div class="note">
-              <strong>Removal deletes your data.</strong>Uninstalling the native
-              package removes the account, service,
-              <code>/etc/alreadyon</code> and <code>/var/lib/alreadyon</code>,
-              including your database. Back up first. Firewall cleanup has
-              limitations for some pre-existing rules; see the
-              <a
-                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/NATIVE_PACKAGES.md"
-                >native package guide</a
-              >.
-            </div>
-          </section>
+              <p>
+                To upgrade, read the release notes, back up your data, download
+                the newer matching package, and install it again with the same
+                package-manager command. Upgrades preserve your settings and
+                database.
+              </p>
+              <div class="note">
+                <strong>Removal deletes your data.</strong>Uninstalling the
+                native package removes the account, service,
+                <code>/etc/alreadyon</code> and <code>/var/lib/alreadyon</code>,
+                including your database. Back up first. Firewall cleanup has
+                limitations for some pre-existing rules; see the
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/NATIVE_PACKAGES.md"
+                  >native package guide</a
+                >.
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </main>

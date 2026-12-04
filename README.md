@@ -2,6 +2,9 @@
 
 The public site at https://alreadyontv.com/ is maintained in this repository.
 Application source and releases remain in [AlreadyOnTV/AlreadyOn](https://github.com/AlreadyOnTV/AlreadyOn).
+Server Install has Windows-first and Linux tabs; existing Linux section bookmarks
+remain supported. Keep the Windows availability notice until a signed installer
+has actually been published. Website changes must not imply unreleased assets exist.
 
 ## Editing and validation
 

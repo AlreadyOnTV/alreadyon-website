@@ -67,8 +67,28 @@ function selectTab(tab) {
       !selected;
   }
 }
+function selectLinkedTab() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  const tab = tabs.find((candidate) =>
+    document
+      .getElementById(candidate.getAttribute("aria-controls"))
+      .contains(target),
+  );
+  if (tab) selectTab(tab);
+}
+selectLinkedTab();
+window.addEventListener("hashchange", selectLinkedTab);
 for (const tab of tabs) {
-  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("click", () => {
+    selectTab(tab);
+    if (tab.dataset.history === "true")
+      history.replaceState(
+        history.state,
+        "",
+        "#" + tab.getAttribute("aria-controls"),
+      );
+  });
   tab.addEventListener("keydown", (event) => {
     let index = tabs.indexOf(tab);
     if (event.key === "ArrowRight") index = (index + 1) % tabs.length;
@@ -79,6 +99,12 @@ for (const tab of tabs) {
     else return;
     event.preventDefault();
     selectTab(tabs[index]);
+    if (tabs[index].dataset.history === "true")
+      history.replaceState(
+        history.state,
+        "",
+        "#" + tabs[index].getAttribute("aria-controls"),
+      );
     tabs[index].focus();
   });
 }
