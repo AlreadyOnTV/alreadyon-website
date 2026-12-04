@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Set up the source, tools and an isolated local test environment."
+      content="Prepare your workstation to build, test and contribute to AlreadyOn."
     />
     <meta name="theme-color" content="#10151d" />
-    <title>Developer Install · AlreadyOn</title>
+    <title>Developer Setup · AlreadyOn</title>
     <link rel="icon" href="assets/branding/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/site.css" />
     <script src="assets/site.js" defer></script>
@@ -34,7 +34,7 @@
             <a href="setup-server.html">Server Install</a
             ><a href="setup-docker.html">Docker Install</a
             ><a href="setup-developer.html" aria-current="page"
-              >Developer Install</a
+              >Developer Setup</a
             >
           </div>
         </div>
@@ -63,87 +63,202 @@
     <main id="main">
       <section class="page-hero">
         <p class="eyebrow">SETUP GUIDES</p>
-        <h1>Developer Install</h1>
-        <p class="lead">
-          Set up the source, tools and an isolated local test environment.
-        </p>
+        <h1>Developer Setup</h1>
       </section>
       <div class="guide-layout">
         <aside>
           <nav aria-label="On this page">
-            <a href="#tools">Tools</a><a href="#source">Source</a
-            ><a href="#build">Build and test</a>
+            <a href="#tools">Install Tooling</a
+            ><a href="#source">Get the Code</a
+            ><a href="#build">Build and Test</a>
           </nav>
         </aside>
         <div class="guide-body">
           <section id="tools">
-            <h2>1. Install the tools</h2>
+            <h2>1. Install Tooling</h2>
             <p>
-              Install Git, Make, Python 3,
-              <a href="https://go.dev/dl/">Go 1.27</a>,
-              <a href="https://nodejs.org/en/download">Node.js 26 and npm</a>,
-              and FFmpeg/FFprobe. Native package builds require full FFmpeg with
-              H.264 and HEVC encoders and either <code>dpkg-deb</code> (DEB) or
-              <code>rpmbuild</code> (RPM; provided by <code>rpm-build</code> on
-              Fedora). Container builds require Docker and its Compose plugin.
-              Check the current
+              To contribute to AlreadyOn by cloning, building and testing the
+              source locally, prepare your workstation with the tools below.
+              Follow the installation documentation for your operating system;
+              the command examples use Fedora 45. Check the
               <a
                 href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/TOOLCHAIN.md"
                 >toolchain</a
               >
-              for version changes.
+              for compatible releases rather than assuming your distribution's
+              defaults match.
             </p>
+            <h3>Required</h3>
+            <ul class="compact-list">
+              <li><a href="https://git-scm.com/downloads">Git</a></li>
+              <li><a href="https://www.python.org/downloads/">Python</a></li>
+              <li><a href="https://go.dev/doc/install">Go</a></li>
+              <li>
+                <a href="https://nodejs.org/en/download">Node.js and npm</a>
+              </li>
+              <li>FFmpeg and FFprobe with H.264 and HEVC encoders</li>
+              <li>Make and a C compiler</li>
+              <li>SQLite CLI, curl, OpenSSL and process utilities</li>
+              <li>GitHub CLI (checked by <code>make doctor</code>)</li>
+              <li>
+                A text editor such as
+                <a href="https://code.visualstudio.com/">VS Code</a>
+                (its Go extension is recommended)
+              </li>
+            </ul>
+            <h3>Docker Development</h3>
+            <ul class="compact-list">
+              <li>
+                <a href="https://docs.docker.com/engine/install/">Docker</a>
+              </li>
+              <li>Docker Compose and Buildx plugins</li>
+            </ul>
+            <h3>Linux Package Building</h3>
+            <ul class="compact-list">
+              <li><code>dpkg-deb</code> (provided by <code>dpkg</code>)</li>
+              <li>
+                <code>rpmbuild</code> (provided by <code>rpm-build</code>)
+              </li>
+            </ul>
+            <h3>Android</h3>
+            <ul class="compact-list">
+              <li>
+                <a href="https://developer.android.com/studio"
+                  >Android Studio</a
+                >
+                and the SDK tools described in the
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/ANDROID.md"
+                  >Android setup guide</a
+                >
+              </li>
+            </ul>
+            <h3>Example CLI Installation for Fedora 45</h3>
+            <pre><code># Update the workstation and install core development tools
+sudo dnf update --refresh -y
+sudo dnf install -y git python3 golang nodejs npm make gcc \
+  sqlite curl openssl procps-ng gh ffmpeg-free
+
+# Optional: tools for building DEB and RPM packages
+sudo dnf install -y dpkg rpm-build
+
+# Enable RPM Fusion Free for full FFmpeg codec support
+sudo dnf install \
+  https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+
+# Replace Fedora's limited FFmpeg build; review removals before confirming
+sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+
+# Optional: add Docker's Fedora repository and install its plugins
+sudo dnf install -y dnf-plugins-core
+sudo dnf config-manager addrepo --from-repofile \
+  https://download.docker.com/linux/fedora/docker-ce.repo
+sudo dnf install docker-ce docker-ce-cli containerd.io \
+  docker-buildx-plugin docker-compose-plugin
+
+# Start Docker now and enable it after reboot
+sudo systemctl enable --now docker</code></pre>
             <p>
-              We recommend
-              <a href="https://code.visualstudio.com/download">VS Code</a> and
-              its Go extension; TypeScript support is built in. For native
-              Android work, also use
-              <a href="https://developer.android.com/studio">Android Studio</a>
-              and follow the
+              Review Docker's installation guide for conflicts with an existing
+              container engine. Before running the Docker examples without
+              <code>sudo</code>, configure
+              <a href="https://docs.docker.com/engine/security/rootless/"
+                >rootless Docker</a
+              >
+              or follow its
               <a
-                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/ANDROID.md"
-                >Android setup guide</a
-              >.
+                href="https://docs.docker.com/engine/install/linux-postinstall/"
+                >post-installation guide</a
+              >; Docker group membership grants root-level privileges.
             </p>
           </section>
           <section id="source">
-            <h2>2. Get the code</h2>
-            <pre><code>git clone https://github.com/AlreadyOnTV/AlreadyOn.git
+            <h2>2. Get the Code</h2>
+            <pre><code># Copy down the Git repository and change into the new folder
+git clone https://github.com/AlreadyOnTV/AlreadyOn.git
 cd AlreadyOn
+
+# We develop and test against the dev branch, so switch to it
 git switch dev
+
+# To contribute code, first create a bugfix or feature branch
+git checkout -b feature/my_new_feature
+
+# Open the checkout in VS Code
 code .
+
+# Install locked web dependencies and the browser used by tests
 npm ci --prefix web
+(cd web &amp;&amp; npx playwright install chromium)
+
+# Check prerequisites and address any reported missing tools
 make doctor</code></pre>
             <p>
               If <code>code</code> is unavailable, open the folder from VS Code.
-              Review the doctor's output and install the relevant missing tools.
+              External contributors should fork the repository before pushing
+              their branch; maintainers work directly on <code>dev</code>.
+              Follow
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/CONTRIBUTING.md"
+                >contributing</a
+              >
+              for the review workflow.
             </p>
           </section>
           <section id="build">
-            <h2>3. Build and test</h2>
-            <pre><code># Build a native package for your package manager:
-make package-deb
-# OR:
-make package-rpm
-# OR build the local container:
-CONTAINER_ENGINE=docker make image
-# Run focused checks:
-make lint
-make test</code></pre>
+            <h2>3. Build and Test</h2>
             <p>
-              Packages are written to <code>dist/native/</code>; install the
-              exact package in a disposable VM, not over a live server. For a
-              container, follow
-              <a href="setup-docker.html">Docker Install</a> with
-              <code>alreadyon:local</code>, separate test directories and a
-              non-conflicting port such as <code>127.0.0.1:19910:19900</code>.
-              Use synthetic media and never point tests at a live database. For
-              the reloadable preview and further checks, see
-              <a
-                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/DEVELOPMENT.md"
-                >development setup</a
-              >.
+              Run these commands from the repository root. Use synthetic media
+              and isolated test storage, never a live server's database.
             </p>
+            <h3>Local Preview</h3>
+            <pre><code># Start the local preview (requires a Linux user systemd session)
+make preview
+# Open https://localhost:5173 in your browser
+
+# WebUI edits reload automatically while the preview is running
+# After backend changes, rebuild and restart with make preview
+# It builds the preview itself; no separate make build is needed
+make preview
+
+# Inspect or stop this checkout's preview services
+make preview-status
+make preview-stop
+
+# Build the server and web assets without starting a service
+make build</code></pre>
+            <h3>Native Packages</h3>
+            <pre><code># Build a DEB package
+make package-deb
+
+# Or build an RPM package
+make package-rpm</code></pre>
+            <h3>Docker Preview and Runtime Checks</h3>
+            <pre><code># Build the local image; nothing is published
+CONTAINER_ENGINE=docker make image
+
+# Run a separate preview with its own configuration volume
+docker run -d --name alreadyon-dev \
+  -p 127.0.0.1:19910:19900 \
+  -v alreadyon-dev-config:/config \
+  alreadyon:local
+# Open https://localhost:19910 and complete first-run setup
+
+# Inspect the preview, then stop it when finished
+docker logs --tail=100 alreadyon-dev
+docker stop alreadyon-dev
+
+# Test the packaged image with disposable synthetic fixtures
+CONTAINER_ENGINE=docker make test-container</code></pre>
+            <h3>Code and Browser Checks</h3>
+            <pre><code># Check formatting, static analysis and repository policies
+make lint
+
+# Run Go and WebUI unit tests
+make test
+
+# Run the full isolated browser end-to-end suite
+make test-e2e</code></pre>
           </section>
         </div>
       </div>
