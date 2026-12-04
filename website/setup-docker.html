@@ -3,10 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Run AlreadyOn with Docker; Compose is recommended for keeping your settings together."
-    />
+    <meta name="description" content="Run AlreadyOn with Docker" />
     <meta name="theme-color" content="#10151d" />
     <title>Docker Install · AlreadyOn</title>
     <link rel="icon" href="assets/branding/icon.svg" type="image/svg+xml" />
@@ -62,22 +59,20 @@
       <section class="page-hero">
         <p class="eyebrow">SETUP GUIDES</p>
         <h1>Docker Install</h1>
-        <p class="lead">
-          Run AlreadyOn with Docker; Compose is recommended for keeping your
-          settings together.
-        </p>
       </section>
       <div class="guide-layout">
         <aside>
           <nav aria-label="On this page">
-            <a href="#prepare">Before you start</a><a href="#compose">Compose</a
-            ><a href="#run">Docker run</a><a href="#options">Settings</a
-            ><a href="#connect">Connect and maintain</a>
+            <a href="#prepare">Before You Start</a>
+            <a href="#compose">Docker Compose</a>
+            <a href="#run">Docker Run</a>
+            <a href="#settings">Settings</a>
+            <a href="#connect">Connect and maintain</a>
           </nav>
         </aside>
         <div class="guide-body">
           <section id="prepare">
-            <h2>Before you start</h2>
+            <h2>Before You Start</h2>
             <p>
               Docker must already be installed and working; see
               <a href="https://docs.docker.com/engine/install/"
@@ -101,15 +96,15 @@ id -g</code></pre>
             </p>
           </section>
           <section id="compose">
-            <h2>Option A: Docker Compose (recommended)</h2>
+            <h2>Option A: Docker Compose (Recommended)</h2>
             <p>
-              Create a file named <code>docker-compose.yaml</code> in this
-              folder, for example with <code>nano docker-compose.yaml</code>.
-              Paste the following, replace the IDs and timezone, then save (in
-              nano: Ctrl+O, Enter, Ctrl+X).
+              Create a file named <code>compose.yaml</code> in this folder, for
+              example with <code>nano compose.yaml</code>. Paste the following,
+              replace the IDs and timezone, then save (in nano: Ctrl+O, Enter,
+              Ctrl+X).
             </p>
             <div class="code-heading">
-              <span>docker-compose.yaml</span
+              <span>compose.yaml</span
               ><button class="copy" data-copy="compose-example">Copy</button>
             </div>
             <pre><code id="compose-example">services:
@@ -128,15 +123,15 @@ id -g</code></pre>
             <p>
               Start and check the container from the folder containing the file:
             </p>
-            <pre><code>docker compose -f docker-compose.yaml config --quiet
-docker compose -f docker-compose.yaml up -d
-docker compose -f docker-compose.yaml ps</code></pre>
+            <pre><code>docker compose -f compose.yaml config --quiet
+docker compose -f compose.yaml up -d
+docker compose -f compose.yaml ps</code></pre>
           </section>
           <section id="run">
-            <h2>Option B: Docker run</h2>
+            <h2>Option B: Docker Run</h2>
             <p>
-              Instead of Compose, run this from the same folder. Replace the ID
-              numbers and timezone:
+              Instead of Docker Compose, run this from the same folder. Replace
+              the ID numbers and timezone:
             </p>
             <pre><code>docker run -d --name alreadyon --restart unless-stopped \
   -p 19900:19900 \
@@ -148,8 +143,8 @@ docker compose -f docker-compose.yaml ps</code></pre>
               same port.
             </p>
           </section>
-          <section id="options">
-            <h2>Deployment options</h2>
+          <section id="settings">
+            <h2>Settings</h2>
             <div
               class="table-scroll"
               tabindex="0"
@@ -165,12 +160,52 @@ docker compose -f docker-compose.yaml ps</code></pre>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Image tag</td>
+                    <td>Image Tag</td>
                     <td>
-                      <code>latest</code> is the Stable-selected image;
+                      <code>latest</code> is the Stable image;
                       <code>nightly</code> is for testers.
-                      <code>stable</code> is a legacy alias. Pin a digest for an
-                      exact version.
+                      <pre><code>image: ghcr.io/alreadyontv/alreadyon:latest</code></pre>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Restart</td>
+                    <td>
+                      Set the container restart policy in the Compose service.
+                      <ul class="compact-list">
+                        <li>
+                          <code>unless-stopped</code> restarts the container
+                          unless it was explicitly stopped.
+                        </li>
+                        <li>
+                          <code>always</code> also restarts it when Docker
+                          restarts.
+                        </li>
+                        <li>
+                          <code>on-failure</code> restarts it only after an
+                          unsuccessful exit.
+                        </li>
+                      </ul>
+                      <pre><code>restart: unless-stopped</code></pre>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Ports</td>
+                    <td>
+                      Container ports to expose:
+                      <ul class="compact-list">
+                        <li>
+                          <code>19900:19900</code> HTTPS WebUI and LAN
+                          discovery.
+                        </li>
+                        <li>
+                          <code>19902:19902</code> Let's Encrypt challenges.
+                          HTTP-01 requires forwarding TCP port 80 to host port
+                          19902 on your home router.
+                        </li>
+                      </ul>
+                      <pre><code>ports:
+  - "19900:19900"
+  - "19902:19902"</code></pre>
                     </td>
                   </tr>
                   <tr>
@@ -178,80 +213,70 @@ docker compose -f docker-compose.yaml ps</code></pre>
                     <td>
                       Linux user and group IDs for the service (default 1000).
                       They need read access to media and write access to
-                      configuration. The entrypoint may recursively change
-                      ownership of <code>/config</code>; use a dedicated
-                      directory.
+                      configuration.
+                      <pre><code>environment:
+  PUID: "1000"
+  PGID: "1000"</code></pre>
                     </td>
                   </tr>
                   <tr>
                     <td>TZ</td>
                     <td>
                       Server timezone, for example
-                      <code>America/New_York</code>.
+                      <code>America/New_York</code>. Add it to the same
+                      <code>environment</code> block as PUID and PGID.
+                      <pre><code>environment:
+  TZ: "America/New_York"</code></pre>
                     </td>
                   </tr>
                   <tr>
-                    <td>ALREADYON_WEB_PORT</td>
+                    <td>Volumes</td>
                     <td>
-                      Optional HTTPS listener port inside the container (default
-                      19900). If changed, update the container side of each port
-                      mapping. Keep host port 19900 available for native LAN
-                      discovery.
+                      Docker volume mounts make host storage available inside a
+                      container.
+                      <ul class="compact-list">
+                        <li>
+                          <code>./config:/config</code> persistent writable
+                          database, configuration and certificates.
+                        </li>
+                        <li>
+                          <code>./media:/data/media:ro</code> read-only media
+                          mount.
+                        </li>
+                      </ul>
                     </td>
                   </tr>
                   <tr>
-                    <td>19900:19900</td>
+                    <td>GPU Devices</td>
                     <td>
-                      Publishes the HTTPS server and LAN discovery port. Allow
-                      TCP 19900 through the host firewall.
+                      For Intel or AMD hardware transcoding support, add the
+                      below to the <code>alreadyon</code> service in
+                      <code>compose.yaml</code>. For NVIDIA hardware transcoding
+                      support, refer to the
+                      <a
+                        href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html"
+                        >NVIDIA Container Toolkit documentation</a
+                      >
+                      and
+                      <a
+                        href="https://docs.docker.com/compose/how-tos/gpu-support/"
+                        >Docker Compose GPU documentation</a
+                      >
+                      for your environment.
+                      <pre><code>devices:
+  - /dev/dri:/dev/dri</code></pre>
                     </td>
                   </tr>
                   <tr>
-                    <td>443:19900 / 80:19902</td>
+                    <td>RAM Backed Transcode</td>
                     <td>
-                      Optional direct public HTTPS and HTTP-01 validation;
-                      forward external TCP 443 and 80 to the matching host
-                      ports. Port 19902 is only for certificate challenges.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>/config</td>
-                    <td>
-                      Persistent writable database, configuration and
-                      certificates. Back it up consistently; do not share it
-                      between installations.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>/data/media:ro</td>
-                    <td>
-                      Mount your media read-only; configure paths inside this
-                      mount in Library Paths. Ensure the service can read them
-                      and check SELinux access if applicable.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>GPU devices</td>
-                    <td>
-                      Optional hardware transcoding; host drivers, device access
-                      and permissions are required. See
-                      <a href="how-to-server.html#hardware">Video Transcoding</a
-                      >.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>/config/transcode tmpfs</td>
-                    <td>
-                      Optional RAM-backed temporary transcode storage; size it
-                      for your workload and match the service UID/GID. It
-                      consumes host memory.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>restart: unless-stopped</td>
-                    <td>
-                      Restarts the container after a reboot unless you stopped
-                      it explicitly.
+                      For RAM-backed temporary transcode storage, add the below
+                      to the <code>alreadyon</code> service in
+                      <code>compose.yaml</code>. Adjust the size for your
+                      workload and match the UID/GID to the service. This
+                      storage consumes host memory.
+                      <pre><code>tmpfs:
+  - /config/transcode:size=8g,uid=1000,gid=1000,mode=0700</code></pre>
                     </td>
                   </tr>
                 </tbody>
@@ -260,7 +285,7 @@ docker compose -f docker-compose.yaml ps</code></pre>
             <p>
               For hardware and scratch examples, see the
               <a
-                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/deploy/docker-compose.example.yml"
+                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docker-compose.example.yml"
                 >repository Compose example</a
               >.
             </p>

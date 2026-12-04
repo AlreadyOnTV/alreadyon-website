@@ -926,6 +926,18 @@ header a[aria-current="page"] {
   outline: 3px solid var(--warm);
   outline-offset: 3px;
 }
+.table-scroll pre {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.table-scroll .compact-list {
+  padding-left: 0;
+  list-style-position: inside;
+}
+.table-scroll .compact-list > li {
+  padding-left: 0;
+}
 table {
   width: 100%;
   border-collapse: collapse;
