@@ -73,7 +73,10 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.getByRole('tab', { name: 'Windows', exact: true }).getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#windows-install').isVisible(), true);
     assert.equal(await page.locator('#install').isVisible(), false);
-    assert.match(await page.locator('#windows-download').textContent(), /No public Windows installer is available yet/);
+    assert.match(await page.locator('#windows-download').textContent(), /Use Nightly until a Stable release includes the Windows\s+installer/);
+    assert.equal(await page.locator('#windows-download').getByRole('link', { name: '26.12.04 Nightly release' }).getAttribute('href'),
+      'https://github.com/AlreadyOnTV/AlreadyOn/releases/tag/26.12.04-nightly');
+    assert.doesNotMatch(await page.locator('#windows-download').textContent(), /not available yet|upcoming installer/);
     assert.match(await page.locator('#windows-install').textContent(), /installers are currently unsigned/);
     assert.match(await page.locator('#windows-install').textContent(), /Downloading them is optional/);
     await page.getByRole('tab', { name: 'Windows', exact: true }).focus();
