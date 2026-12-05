@@ -103,25 +103,14 @@
           <div class="guide-body">
             <section id="windows-download">
               <h2>1. Download AlreadyOn for Windows</h2>
-              <div class="note">
-                <strong>Windows installers are available for testing.</strong>
-                The first Windows installer was published in the
-                <a
-                  href="https://github.com/AlreadyOnTV/AlreadyOn/releases/tag/26.12.04-nightly"
-                  >26.12.04 Nightly release</a
-                >. Use Nightly until a Stable release includes the Windows
-                installer.
-              </div>
               <p>
                 Open
                 <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
                   >GitHub Releases</a
                 >, expand <strong>Assets</strong> and choose the
                 <code>AlreadyOn-&lt;version&gt;-windows-x64.exe</code>
-                asset. Choose a Stable release for normal use once one includes
-                it; Nightly releases contain newer changes for testers and may
-                have rough edges. Windows 11 x64 is the locally tested target;
-                Windows Server validation is still pending.
+                asset. Choose a Stable release for normal use; Nightly releases
+                contain newer changes for testers and may have rough edges.
               </p>
             </section>
             <section id="windows-install">
@@ -138,13 +127,11 @@
                 </li>
               </ol>
               <p>
-                The installer bundles the server, web interface and FFmpeg. You
-                do not need Go, Node.js, Python, Docker, WSL or a separate
-                database. Windows installers are currently unsigned. Windows may
-                show an Unknown Publisher or SmartScreen warning, and managed
-                devices may block installation. Download only from the official
-                release and verify its checksum; do not disable organizational
-                security controls.
+                The installer bundles the server, web interface and FFmpeg used
+                to encode/decode video. Windows installers are currently
+                unsigned. Windows may show an Unknown Publisher or SmartScreen
+                warning, and managed devices may block installation. Download
+                only from the official GitHub release and verify its checksum.
               </p>
               <p>
                 Matching FFmpeg sources and build instructions accompany the
@@ -164,12 +151,7 @@
                 <li>
                   Open <code>https://localhost:19900</code> on the server, or
                   <code>https://YOUR-SERVER-IP:19900</code> from another
-                  computer, including Linux Chrome.
-                </li>
-                <li>
-                  Verify the server's self-issued certificate using the
-                  <a href="how-to-server.html#tls">TLS guide</a>, then create
-                  the owner account.
+                  computer.
                 </li>
                 <li>
                   Set your
@@ -188,12 +170,6 @@
                 folder, run this in an administrator PowerShell window:
               </p>
               <pre><code>icacls 'D:\Media' /grant 'NT SERVICE\AlreadyOn:(OI)(CI)RX'</code></pre>
-              <p>
-                Mapped drives from your desktop session may not be visible to
-                the service. UNC shares need appropriate service-account access.
-                Windows transcoding currently uses the CPU, not hardware
-                encoders.
-              </p>
             </section>
             <section id="windows-operate">
               <h2>4. Operate AlreadyOn</h2>
@@ -233,7 +209,7 @@ Get-Content "$env:ProgramData\AlreadyOn\logs\alreadyon.log" -Tail 100</code></pr
           </aside>
           <div class="guide-body">
             <section id="download">
-              <h2>1. Download AlreadyOn</h2>
+              <h2>1. Download AlreadyOn for Linux</h2>
               <p>
                 Open
                 <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
@@ -278,11 +254,6 @@ sudo zypper install ./alreadyon.rpm</code></pre>
                   firewall is available.
                 </li>
                 <li>Creates and starts the <code>alreadyon</code> service.</li>
-                <li>
-                  The AlreadyOn server has been validated on Ubuntu 26.04 LTS
-                  and Fedora 45; other distributions may need additional
-                  setup/dependencies.
-                </li>
               </ul>
             </section>
             <section id="setup">
@@ -291,9 +262,7 @@ sudo zypper install ./alreadyon.rpm</code></pre>
                 <li>
                   Visit <code>https://YOUR-SERVER-IP:19900</code> on your
                   trusted network and create the initial server owner user
-                  account. The server creates its own certificate authority; see
-                  <a href="how-to-server.html#tls">TLS Certificates</a> for
-                  verifying and trusting it.
+                  account.
                 </li>
                 <li>
                   Click on your profile icon in the upper right and click on
