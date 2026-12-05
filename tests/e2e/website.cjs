@@ -73,17 +73,15 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.getByRole('tab', { name: 'Windows', exact: true }).getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#windows-install').isVisible(), true);
     assert.equal(await page.locator('#install').isVisible(), false);
-    assert.match(await page.locator('#windows-download').textContent(), /Use Nightly until a Stable release includes the Windows\s+installer/);
-    assert.equal(await page.locator('#windows-download').getByRole('link', { name: '26.12.04 Nightly release' }).getAttribute('href'),
-      'https://github.com/AlreadyOnTV/AlreadyOn/releases/tag/26.12.04-nightly');
+    assert.equal(await page.locator('#windows-download').getByRole('link', { name: 'GitHub Releases', exact: true }).getAttribute('href'),
+      'https://github.com/AlreadyOnTV/AlreadyOn/releases');
     assert.doesNotMatch(await page.locator('#windows-download').textContent(), /not available yet|upcoming installer/);
-    assert.match(await page.locator('#windows-install').textContent(), /installers are currently unsigned/);
-    assert.match(await page.locator('#windows-install').textContent(), /Downloading them is optional/);
+    assert.match(await page.locator('#windows-install').innerText(), /installers are currently\s+unsigned/);
     await page.getByRole('tab', { name: 'Windows', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.getByRole('tab', { name: 'Linux', exact: true }).getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#setup h2').textContent(), '3. Setup Alreadyon');
-    await assertCompactList(page, '#install ul > li', 5);
+    await assertCompactList(page, '#install ul > li', 4);
     await assertCompactList(page, '#setup ol > li', 8);
     await page.reload();
     assert.equal(await page.locator('#install').isVisible(), true);
@@ -111,7 +109,7 @@ const server = http.createServer((request, response) => {
       assert.equal(await tab.locator('#windows-install').isVisible(), true);
       assert.equal(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
       await tab.getByRole('tab', { name: 'Linux', exact: true }).tap();
-      await assertCompactList(tab, '#install ul > li', 5);
+      await assertCompactList(tab, '#install ul > li', 4);
       await assertCompactList(tab, '#setup ol > li', 8);
       await mobile.close();
     }
