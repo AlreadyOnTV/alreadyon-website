@@ -137,9 +137,16 @@
               <p>
                 The installer bundles the server, web interface and FFmpeg. You
                 do not need Go, Node.js, Python, Docker, WSL or a separate
-                database. Published Windows installers must be
-                Authenticode-signed; check Properties &gt; Digital Signatures
-                before running.
+                database. Windows installers are currently unsigned. Windows may
+                show an Unknown Publisher or SmartScreen warning, and managed
+                devices may block installation. Download only from the official
+                release and verify its checksum; do not disable organizational
+                security controls.
+              </p>
+              <p>
+                Matching FFmpeg sources and build instructions accompany the
+                installer. Downloading them is optional; users do not need to
+                compile anything.
               </p>
               <p>
                 It opens TCP 19900 and 19902 in Windows Firewall on all network
