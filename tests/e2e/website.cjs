@@ -73,8 +73,8 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.getByRole('tab', { name: 'Windows', exact: true }).getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#windows-install').isVisible(), true);
     assert.equal(await page.locator('#install').isVisible(), false);
-    assert.equal(await page.locator('#windows-download').getByRole('link', { name: 'GitHub Releases', exact: true }).getAttribute('href'),
-      'https://github.com/AlreadyOnTV/AlreadyOn/releases');
+    assert.equal(await page.locator('#windows-download').getByRole('link', { name: 'Latest Stable release', exact: true }).getAttribute('href'),
+      'https://github.com/AlreadyOnTV/AlreadyOn/releases/latest');
     assert.doesNotMatch(await page.locator('#windows-download').textContent(), /not available yet|upcoming installer/);
     assert.match(await page.locator('#windows-install').innerText(), /installers are currently\s+unsigned/);
     await page.getByRole('tab', { name: 'Windows', exact: true }).focus();

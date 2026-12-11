@@ -3,11 +3,10 @@
 The public site at https://alreadyontv.com/ is maintained in this repository.
 Application source and releases remain in [AlreadyOnTV/AlreadyOn](https://github.com/AlreadyOnTV/AlreadyOn).
 Server Install has Windows-first and Linux tabs; existing Linux section bookmarks
-remain supported. Windows installers are published in Nightly releases from
-26.12.04 onward; keep the Nightly-first notice until a Stable release includes a
-Windows installer. Installers are currently unsigned; preserve
-the publisher-warning and optional source-download guidance. Website changes must
-not imply unreleased assets exist.
+remain supported. The Latest Stable release provides Windows, Linux and Android
+downloads. Keep Nightly builds accessible from the full release list. Windows
+installers are currently unsigned. Preserve the publisher warning and optional
+FFmpeg source download guidance.
 
 ## Editing and validation
 

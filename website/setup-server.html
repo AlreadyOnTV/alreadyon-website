@@ -104,13 +104,18 @@
             <section id="windows-download">
               <h2>1. Download AlreadyOn for Windows</h2>
               <p>
-                Open
+                Open the
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/releases/latest"
+                  >Latest Stable release</a
+                >
+                and choose <strong>Windows Installer</strong> under
+                <strong>Download Now</strong>. The file is named
+                <code>AlreadyOn-&lt;version&gt;-windows-x64.exe</code>. See
                 <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-                  >GitHub Releases</a
-                >, expand <strong>Assets</strong> and choose the
-                <code>AlreadyOn-&lt;version&gt;-windows-x64.exe</code>
-                asset. Choose a Stable release for normal use; Nightly releases
-                contain newer changes for testers and may have rough edges.
+                  >all releases</a
+                >
+                for Nightly builds and older versions.
               </p>
             </section>
             <section id="windows-install">
@@ -183,7 +188,7 @@ Get-Content "$env:ProgramData\AlreadyOn\logs\alreadyon.log" -Tail 100</code></pr
               <p>
                 See the
                 <a
-                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/WINDOWS.md"
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/WINDOWS.md"
                   >Windows server guide</a
                 >
                 for administrative commands and troubleshooting.
@@ -206,14 +211,17 @@ Get-Content "$env:ProgramData\AlreadyOn\logs\alreadyon.log" -Tail 100</code></pr
             <section id="download">
               <h2>1. Download AlreadyOn for Linux</h2>
               <p>
-                Open
+                Open the
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/releases/latest"
+                  >Latest Stable release</a
+                >. Under <strong>Download Now</strong>, choose the Linux
+                <code>.deb</code> or <code>.rpm</code> installer for your
+                package manager and copy its download link. See
                 <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-                  >GitHub Releases</a
-                >. Choose a Stable release for normal use. Nightly releases
-                contain newer changes for testers and may have rough edges.
-                Expand <strong>Assets</strong>, choose the <code>.deb</code> or
-                <code>.rpm</code> matching your server package manager, and copy
-                its download link.
+                  >all releases</a
+                >
+                for Nightly builds and older versions.
               </p>
               <p>
                 In your server terminal, replace
@@ -309,7 +317,7 @@ sudo systemctl restart alreadyon</code></pre>
                 including your database. Back up first. Firewall cleanup has
                 limitations for some pre-existing rules; see the
                 <a
-                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/dev/docs/NATIVE_PACKAGES.md"
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/NATIVE_PACKAGES.md"
                   >native package guide</a
                 >.
               </div>

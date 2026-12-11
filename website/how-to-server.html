@@ -94,11 +94,13 @@
           <section id="hardware">
             <h2>Video Transcoding</h2>
             <p>
-              CPU Only is the default. Under <strong>Video Transcoding</strong>,
-              select Intel, AMD or NVIDIA and run the test for the chosen GPU.
-              AlreadyOn attempts compatible decoding, scaling, tone mapping and
-              encoding, with CPU fallbacks. Direct-play media does not require
-              transcoding; test representative files and clients.
+              The Windows server transcodes on the CPU. On native Linux and
+              Docker, CPU Only is the default. Under
+              <strong>Video Transcoding</strong>, select Intel, AMD or NVIDIA
+              and run the test for the chosen GPU. AlreadyOn attempts compatible
+              decoding, scaling, tone mapping and encoding, with CPU fallbacks.
+              Direct-play media does not require transcoding; test
+              representative files and clients.
             </p>
             <p>
               For Docker, install the host driver and pass the GPU through.
@@ -111,7 +113,7 @@
               and a
               <a href="https://docs.docker.com/compose/how-tos/gpu-support/"
                 >GPU reservation</a
-              >. Check device permissions and host group IDs. Native
+              >. Check device permissions and host group IDs. Native Linux
               installations also require the service account's device access.
               See the
               <a
@@ -280,8 +282,8 @@
 sudo -u alreadyon alreadyon-tls trust &gt; alreadyon-ca.pem
 sudo -u alreadyon alreadyon-tls fingerprint
 # Docker Compose, from its directory
-docker compose -f docker-compose.yaml exec -T --user "$(id -u):$(id -g)" alreadyon alreadyon-tls trust &gt; alreadyon-ca.pem
-docker compose -f docker-compose.yaml exec -T --user "$(id -u):$(id -g)" alreadyon alreadyon-tls fingerprint
+docker compose -f compose.yaml exec -T --user "$(id -u):$(id -g)" alreadyon alreadyon-tls trust &gt; alreadyon-ca.pem
+docker compose -f compose.yaml exec -T --user "$(id -u):$(id -g)" alreadyon alreadyon-tls fingerprint
 # Compare with the server fingerprint
 openssl x509 -in alreadyon-ca.pem -noout -fingerprint -sha256</code></pre>
             <p>

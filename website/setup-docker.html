@@ -302,16 +302,14 @@ docker compose -f compose.yaml ps</code></pre>
             <p>
               Compose:
               <code
-                >docker compose -f docker-compose.yaml logs --tail=100
-                alreadyon</code
+                >docker compose -f compose.yaml logs --tail=100 alreadyon</code
               >
               shows logs. Back up configuration, read release notes, then use
-              <code>docker compose -f docker-compose.yaml pull</code> and
-              <code>docker compose -f docker-compose.yaml up -d</code> to
-              update. With Docker run, inspect
-              <code>docker logs alreadyon</code>; updating requires pulling the
-              image and recreating the container with the same options and
-              mounts. Do not delete the config folder.
+              <code>docker compose -f compose.yaml pull</code> and
+              <code>docker compose -f compose.yaml up -d</code> to update. With
+              Docker run, inspect <code>docker logs alreadyon</code>; updating
+              requires pulling the image and recreating the container with the
+              same options and mounts. Do not delete the config folder.
             </p>
           </section>
         </div>
