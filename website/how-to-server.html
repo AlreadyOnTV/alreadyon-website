@@ -74,6 +74,8 @@
             <a href="#overview">Overview</a
             ><a href="#hardware">Video Transcoding</a
             ><a href="#loudness">Loudness Detection</a
+            ><a href="#updates">Native server updates</a
+            ><a href="#pairing">TV Pairing Networks</a
             ><a href="#tmdb">TMDB API Key</a><a href="#ddns">Dynamic DNS</a
             ><a href="#tls">TLS Certificates</a
             ><a href="#network">Ports and remote access</a
@@ -90,6 +92,17 @@
               activity, Logs helps diagnose errors, and API exposes
               authenticated management tools. Keep credentials private.
             </p>
+            <p>
+              Recent Nightly builds pace library scanning, indexing, loudness
+              analysis and other background jobs around the resources available
+              to playback. The Dashboard identifies playback sessions by device,
+              including the iPhone and Apple TV test apps. See
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/BACKGROUND_JOBS.md"
+                >background work and diagnostics</a
+              >
+              for details.
+            </p>
           </section>
           <section id="hardware">
             <h2>Video Transcoding</h2>
@@ -101,6 +114,12 @@
               decoding, scaling, tone mapping and encoding, with CPU fallbacks.
               Direct-play media does not require transcoding; test
               representative files and clients.
+            </p>
+            <p>
+              Recent Nightly containers use oneVPL for Intel Quick Sync. Older
+              Intel hardware may use VA-API where supported. After upgrading,
+              run <strong>Full Test</strong> when the server is idle to refresh
+              the complete capacity measurements.
             </p>
             <p>
               For Docker, install the host driver and pass the GPU through.
@@ -151,6 +170,11 @@
               plays at its original volume. Changes to playback apply at the
               next tune or program transition.
             </p>
+            <p>
+              Recent Nightly releases measure the full stereo downmix of each
+              audio track and apply a consistent gain with peak protection. When
+              analysis is still pending, that track plays at its source level.
+            </p>
             <figure class="guide-screenshot">
               <button
                 class="screenshot"
@@ -169,6 +193,66 @@
                 disposable test server.
               </figcaption>
             </figure>
+          </section>
+          <section id="updates">
+            <h2>Native server updates</h2>
+            <p>
+              Recent Nightly <code>.deb</code>, <code>.rpm</code>, and Windows
+              <code>.exe</code> installations can show an update notice in the
+              owner’s WebUI guide when a newer compatible build is available in
+              the installed channel. By default the notice links to GitHub
+              Releases. After the host administrator enables installation,
+              <strong>Update Now</strong> verifies and installs the matching
+              package. Installation restarts the server.
+            </p>
+            <h3 id="linux-updates">Linux packages</h3>
+            <p>
+              On a compatible DEB or RPM installation using APT or DNF, enable
+              the systemd update helper as the host administrator.
+            </p>
+            <pre><code>sudo systemctl enable --now alreadyon-update.socket</code></pre>
+            <h3 id="windows-updates">Windows installer</h3>
+            <p>
+              On a compatible Windows installation, run this in an administrator
+              PowerShell window. Use the actual executable path if you installed
+              AlreadyOn in a custom location.
+            </p>
+            <pre><code>&amp; "$env:ProgramFiles\AlreadyOn\alreadyon-server.exe" enable-native-updates</code></pre>
+            <p>
+              Back up the server data before opting into unattended upgrades.
+              Open <strong>Server → Automatic Windows Updates</strong> to set a
+              maintenance window. An automatic update waits for active viewing,
+              library maintenance and benchmarks to finish.
+            </p>
+            <p>
+              Older installations need a manual upgrade to a compatible package
+              first. See the
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/SERVER_UPDATES.md"
+                >native server update guide</a
+              >
+              for eligibility and troubleshooting. Docker installations update
+              through their
+              <a href="setup-docker.html#connect">container setup</a>.
+            </p>
+          </section>
+          <section id="pairing">
+            <h2>TV Pairing Networks</h2>
+            <p>
+              On recent Nightly servers, owners can allow device discovery and
+              new TV Pairing PIN sign-ins on private networks by default or
+              restrict them to approved subnets. In
+              <strong>TV Pairing Networks</strong>, choose the restricted
+              option, add each private subnet, and save. This applies to
+              Android, Google TV, and the internal Apple viewers. Existing
+              sessions can be revoked separately in
+              <a href="how-to-users.html#accounts">Sessions</a>. See the
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/TV_PAIRING_NETWORKS.md"
+                >pairing network guide</a
+              >
+              for routed networks and manual connections.
+            </p>
           </section>
           <section id="tmdb">
             <h2>TMDB API Key</h2>

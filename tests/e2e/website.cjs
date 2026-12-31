@@ -53,6 +53,12 @@ const server = http.createServer((request, response) => {
     await page.keyboard.press('Escape');
     assert.equal(await setup.getAttribute('aria-expanded'), 'false');
     assert.equal(await setup.evaluate(el => el === document.activeElement), true);
+    await page.getByRole('link', { name: 'iPhone and Apple TV apps' }).click();
+    await page.waitForURL('**/how-to-apps.html#apple');
+    assert.match(await page.locator('#apple').innerText(), /internal TestFlight group/);
+    assert.match(await page.locator('#apple').innerText(), /iOS 17.*tvOS 17/s);
+    assert.equal(await page.getByRole('link', { name: 'Open a GitHub issue to request a TestFlight invite' }).getAttribute('href'),
+      'https://github.com/AlreadyOnTV/AlreadyOn/issues/new?title=TestFlight%20invite%20request');
     await page.goto(base + '/how-to-guide.html');
     for (const id of ['watch', 'tv', 'switch-profile', 'profile', 'settings']) {
       const img = page.locator(`#${id} img`);
@@ -75,11 +81,13 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('#install').isVisible(), false);
     assert.equal(await page.locator('#windows-download').getByRole('link', { name: 'Latest Stable release', exact: true }).getAttribute('href'),
       'https://github.com/AlreadyOnTV/AlreadyOn/releases/latest');
+    assert.match(await page.locator('#windows-download').innerText(), /windows-x64\.exe/);
     assert.doesNotMatch(await page.locator('#windows-download').textContent(), /not available yet|upcoming installer/);
     assert.match(await page.locator('#windows-install').innerText(), /installers are currently\s+unsigned/);
     await page.getByRole('tab', { name: 'Windows', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.getByRole('tab', { name: 'Linux', exact: true }).getAttribute('aria-selected'), 'true');
+    assert.match(await page.locator('#download').innerText(), /Linux \.deb Installer.*Linux \.rpm Installer/s);
     assert.equal(await page.locator('#setup h2').textContent(), '3. Setup Alreadyon');
     await assertCompactList(page, '#install ul > li', 4);
     await assertCompactList(page, '#setup ol > li', 8);
@@ -89,6 +97,9 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('#install').isVisible(), true, 'Existing Linux bookmarks must reveal the Linux tab');
     await page.goto(base + '/setup-server.html#windows-setup');
     assert.equal(await page.locator('#windows-setup').isVisible(), true);
+    await page.getByRole('link', { name: 'opt-in native updates' }).click();
+    await page.waitForURL('**/how-to-server.html#windows-updates');
+    assert.match(await page.locator('#updates').innerText(), /enable-native-updates/);
     assert.equal((await page.request.get(base + '/setup.html')).status(), 404);
     assert.equal((await page.request.get(base + '/how-to.html')).status(), 404);
     assert.deepEqual(errors, []);

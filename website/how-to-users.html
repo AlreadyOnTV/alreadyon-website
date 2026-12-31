@@ -158,6 +158,12 @@
               disconnecting existing sessions.
             </p>
             <p>
+              Recent Nightly servers let different accounts share a pairing PIN.
+              Each person still enters their own username. To control where new
+              pairing can start, use
+              <a href="how-to-server.html#pairing">TV Pairing Networks</a>.
+            </p>
+            <p>
               Sessions shows Device, IP Address, Last Active, Expires and Sign
               Out. The current session appears first with This Session; the
               remaining sessions sort by recent activity. Scroll wide tables
@@ -190,11 +196,13 @@
               save on blur with a brief confirmation; toggles apply immediately.
             </p>
             <p>
-              Native Sign Out detaches the selected server but retains its
-              encrypted session. Selecting that recent server revalidates it and
-              can skip account credentials; revocation, expiry or account
-              restrictions require sign-in again. Profile PINs still apply. Exit
-              App simply closes the TV app.
+              In recent Android Nightlies and the internal Apple apps,
+              <strong>Sign Out</strong> clears the saved account session. The
+              server can remain in the recent list, and selecting it again
+              prompts for sign-in. Older Android builds can reuse the saved
+              session when reconnecting. To remove access from another device,
+              revoke its session in the WebUI. <strong>Exit App</strong> closes
+              the TV app.
             </p>
             <figure class="guide-screenshot">
               <button

@@ -71,6 +71,7 @@
         <aside>
           <nav aria-label="On this page">
             <a href="#watch">Guide and player</a
+            ><a href="#quality">Playback quality</a
             ><a href="#keyboard">Keyboard and touch</a
             ><a href="#tv">Google TV remote</a
             ><a href="#profiles">Profile menu</a
@@ -126,6 +127,25 @@
                 The browser guide and player, showing synthetic demo content.
               </figcaption>
             </figure>
+          </section>
+          <section id="quality">
+            <h2>Playback quality</h2>
+            <p>
+              In the player’s options, choose <strong>Auto</strong> to adapt
+              quality to the source, device and server capacity. Choose a manual
+              resolution to cap the stream. The available choices can change
+              from one program to the next.
+            </p>
+            <p>
+              Recent Nightly builds show the current resolution beside Auto and
+              remember your selection on that device. Auto starts near the last
+              resolution that worked and adjusts from there. Compatible viewers
+              on the same channel can share a conversion. When the server is
+              busy, it can temporarily lower quality to make room for another
+              viewer and raise it again when capacity frees up. If the player
+              still shows <strong>Server is at capacity</strong>, try again
+              after a stream ends or pick a lower quality.
+            </p>
           </section>
           <section id="keyboard">
             <h2>Keyboard and touch controls</h2>
@@ -227,8 +247,12 @@
               </table>
             </div>
             <p>
-              On a phone or tablet, tap the player controls. In fullscreen,
-              swipe up or down to change channels.
+              In the browser on a phone or tablet, tap the player to reveal
+              controls. In the recent Android Nightly app, use
+              <strong>Previous</strong> and <strong>Next</strong> to change
+              channels and the Picture in Picture button for a floating window.
+              On Android and the internal Apple builds, player controls hide
+              after three idle seconds during playback.
             </p>
           </section>
           <section id="tv">

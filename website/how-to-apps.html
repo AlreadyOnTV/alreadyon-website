@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Install and connect AlreadyOn on Android phones, tablets and Google TV."
+      content="Set up AlreadyOn on Android and Google TV, and check internal TestFlight availability for iPhone and Apple TV."
     />
     <meta name="theme-color" content="#10151d" />
     <title>Install Apps · AlreadyOn</title>
@@ -63,8 +63,8 @@
         <p class="eyebrow">HOW TO</p>
         <h1>Install Apps</h1>
         <p class="lead">
-          Get AlreadyOn on your Android phone, tablet or Google TV, then connect
-          to your server.
+          Download AlreadyOn for Android or Google TV, or check availability for
+          <a href="#apple">iPhone and Apple TV</a>.
         </p>
       </section>
       <div class="guide-layout">
@@ -74,6 +74,7 @@
             ><a href="#phone">Android phone or tablet</a
             ><a href="#tv">Google TV</a
             ><a href="#connect">Connect to the server</a
+            ><a href="#apple">iPhone and Apple TV</a
             ><a href="#updates">App updates</a>
           </nav>
         </aside>
@@ -84,7 +85,7 @@
               Your AlreadyOn server must be running and your account must be set
               up. On a computer, open the WebUI, select your avatar, choose
               <strong>Settings</strong> and set a 6–12 digit
-              <strong>TV Pairing Pin</strong>. If Settings is not available, ask
+              <strong>TV Pairing PIN</strong>. If Settings is not available, ask
               your server administrator for help. This account PIN is different
               from a profile PIN.
             </p>
@@ -95,10 +96,11 @@
                 >Latest Stable release</a
               >
               for everyday use. See
-              <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-                >all releases</a
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/releases?q=nightly"
+                >Nightly releases</a
               >
-              for Nightly test builds and older versions.
+              for newer test builds.
             </p>
             <figure class="guide-screenshot">
               <button
@@ -243,7 +245,7 @@
             </figure>
           </section>
           <section id="connect">
-            <h2>Connect to the server</h2>
+            <h2>Connect on Android or Google TV</h2>
             <ol>
               <li>
                 Open AlreadyOn and choose your server when it appears. Discovery
@@ -268,15 +270,72 @@
               administrator before accepting it. Guest Wi-Fi isolation and
               firewalls can prevent discovery or connection.
             </p>
+            <p>
+              If the owner has restricted
+              <a href="how-to-server.html#pairing">TV Pairing Networks</a>,
+              connect from an approved network to discover the server or start a
+              new PIN sign-in.
+            </p>
+          </section>
+          <section id="apple">
+            <h2>iPhone and Apple TV</h2>
+            <p>
+              Both apps are still in development and available for testing
+              through the project’s internal TestFlight group. They require iOS
+              17 or later on iPhone and tvOS 17 or later on Apple TV.
+            </p>
+            <p>
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/issues/new?title=TestFlight%20invite%20request"
+                >Open a GitHub issue to request a TestFlight invite</a
+              >. Mention whether you want to test on iPhone, Apple TV, or both.
+              Keep your Apple Account email out of the public issue.
+            </p>
+            <ol>
+              <li>
+                Already in the internal tester group? Open TestFlight on your
+                iPhone or Apple TV and install AlreadyOn from your available
+                apps.
+              </li>
+              <li>
+                Open AlreadyOn and allow local network access if prompted. Enter
+                your server address, such as <code>media.local:19900</code>. Use
+                the server's HTTPS port.
+              </li>
+              <li>
+                If asked to trust a private certificate, compare the fingerprint
+                with your server owner before accepting it.
+              </li>
+              <li>
+                Enter your server account username and TV Pairing PIN, select
+                <strong>Sign In</strong>, and choose a profile. Use the profile
+                PIN if requested.
+              </li>
+            </ol>
+            <p>
+              On iPhone, a channel or program row tunes the guide preview. Open
+              fullscreen from the player or rotate to landscape. Use Picture in
+              Picture for supported playback. On Apple TV, browse the program
+              grid with the remote, then press Select to tune live in
+              fullscreen. See the
+              <a
+                href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/APPLE_CLIENTS.md"
+                >Apple viewer guide</a
+              >
+              for controls and connection details.
+            </p>
           </section>
           <section id="updates">
             <h2>App updates</h2>
             <p>
-              Signed apps check for updates at startup. When an update is
-              offered, choose Update and approve the Android installer; Android
-              may ask you to allow AlreadyOn to install updates. A normal signed
-              update keeps your settings and saved sessions. Server updates are
-              separate from app updates.
+              Signed Android and Google TV apps check for updates at startup.
+              When an update is offered, choose Update and approve the Android
+              installer; Android may ask you to allow AlreadyOn to install
+              updates. A normal signed update keeps your settings and saved
+              sessions. On iPhone and Apple TV, install new internal builds
+              through TestFlight.
+              <a href="how-to-server.html#updates">Server updates</a> are
+              separate.
             </p>
           </section>
         </div>

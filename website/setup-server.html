@@ -63,8 +63,9 @@
         <p class="eyebrow">SETUP GUIDES</p>
         <h1>Server Install</h1>
         <p class="lead">
-          Choose your server's operating system. Manage either installation from
-          a browser on your computer, tablet or phone.
+          Use the Windows x64 <code>.exe</code>, Ubuntu/Debian
+          <code>.deb</code>, or Fedora <code>.rpm</code>. For a container host,
+          see <a href="setup-docker.html">Docker Install</a>.
         </p>
       </section>
       <div class="tabs" role="tablist" aria-label="Server operating system">
@@ -112,10 +113,16 @@
                 and choose <strong>Windows Installer</strong> under
                 <strong>Download Now</strong>. The file is named
                 <code>AlreadyOn-&lt;version&gt;-windows-x64.exe</code>. See
-                <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-                  >all releases</a
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/releases?q=nightly"
+                  >Nightly releases</a
                 >
-                for Nightly builds and older versions.
+                for newer test builds.
+              </p>
+              <p>
+                Windows 11 x64 is the validated target. The installer requires
+                Windows 10 build 18362 or later. The release assets include the
+                optional FFmpeg source archive and build recipe.
               </p>
             </section>
             <section id="windows-install">
@@ -186,6 +193,12 @@ Get-Content "$env:ProgramData\AlreadyOn\logs\alreadyon.log" -Tail 100</code></pr
                 are retained.
               </p>
               <p>
+                Recent Nightly builds offer
+                <a href="how-to-server.html#windows-updates"
+                  >opt-in native updates</a
+                >, including scheduled updates outside active viewing.
+              </p>
+              <p>
                 See the
                 <a
                   href="https://github.com/AlreadyOnTV/AlreadyOn/blob/main/docs/WINDOWS.md"
@@ -215,18 +228,29 @@ Get-Content "$env:ProgramData\AlreadyOn\logs\alreadyon.log" -Tail 100</code></pr
                 <a
                   href="https://github.com/AlreadyOnTV/AlreadyOn/releases/latest"
                   >Latest Stable release</a
-                >. Under <strong>Download Now</strong>, choose the Linux
-                <code>.deb</code> or <code>.rpm</code> installer for your
-                package manager and copy its download link. See
-                <a href="https://github.com/AlreadyOnTV/AlreadyOn/releases"
-                  >all releases</a
                 >
-                for Nightly builds and older versions.
+                and choose the installer under <strong>Download Now</strong>.
+                Both package formats are also available in
+                <a
+                  href="https://github.com/AlreadyOnTV/AlreadyOn/releases?q=nightly"
+                  >Nightly releases</a
+                >.
               </p>
+              <ul class="compact-list">
+                <li>
+                  <strong>Linux .deb Installer</strong> for x86-64 Ubuntu and
+                  compatible Debian-based systems. Validated on Ubuntu 26.04
+                  LTS.
+                </li>
+                <li>
+                  <strong>Linux .rpm Installer</strong> for x86-64 Fedora and
+                  compatible RPM-based systems. Validated on Fedora 45.
+                </li>
+              </ul>
               <p>
                 In your server terminal, replace
-                <code>PASTE-DOWNLOAD-LINK</code> with the copied URL. Pick only
-                the command for your package:
+                <code>PASTE-DOWNLOAD-LINK</code> with the selected asset URL.
+                Pick only the command for your package:
               </p>
               <pre><code># DEB-based distributions
 curl -fL 'PASTE-DOWNLOAD-LINK' -o alreadyon.deb
@@ -309,6 +333,13 @@ sudo systemctl restart alreadyon</code></pre>
                 the newer matching package, and install it again with the same
                 package-manager command. Upgrades preserve your settings and
                 database.
+              </p>
+              <p>
+                Recent Nightly builds also offer
+                <a href="how-to-server.html#linux-updates"
+                  >opt-in updates from the WebUI</a
+                >
+                on systems using APT or DNF.
               </p>
               <div class="note">
                 <strong>Removal deletes your data.</strong>Uninstalling the

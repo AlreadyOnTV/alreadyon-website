@@ -4,9 +4,11 @@ The public site at https://alreadyontv.com/ is maintained in this repository.
 Application source and releases remain in [AlreadyOnTV/AlreadyOn](https://github.com/AlreadyOnTV/AlreadyOn).
 Server Install has Windows-first and Linux tabs; existing Linux section bookmarks
 remain supported. The Latest Stable release provides Windows, Linux and Android
-downloads. Keep Nightly builds accessible from the full release list. Windows
-installers are currently unsigned. Preserve the publisher warning and optional
-FFmpeg source download guidance.
+downloads. Link to the release pages so versioned Windows, DEB and RPM download
+links follow each release. Windows installers are currently unsigned. Preserve
+the publisher warning and optional FFmpeg source download guidance. Describe
+newer Nightly features separately from Stable availability. iPhone and Apple TV
+builds are available to internal TestFlight testers only.
 
 ## Editing and validation
 
